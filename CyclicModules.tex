@@ -1,0 +1,421 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=28mm,top=26mm,bottom=26mm,headheight=14pt,headsep=13pt,footskip=27pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,microtype}
+\usepackage{fancyhdr,titlesec,tikz}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Cyclic modules over a fixed metabelian group},pdfauthor={},
+  pdfsubject={An exact fully faithful functor and a realization of endomorphism rings}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Cyclic modules over a fixed metabelian group}
+\fancyhead[R]{\small\itshape Research note}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{opening}{
+  \fancyhead[L]{\small\scshape Group rings}
+  \fancyhead[R]{\small\itshape Research note}
+}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{13pt}{5pt}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{corollary}{Corollary}
+\newtheorem*{prop}{Proposition}
+\newtheorem*{lem}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Mod}{\mathrm{Mod}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\add}{\operatorname{add}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\sshead}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\renewcommand{\baselinestretch}{1.07}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{opening}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\vspace*{6pt}
+\begin{center}
+  {\fontsize{21}{26}\selectfont Cyclic modules over a fixed metabelian group\par}
+\end{center}
+\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.6em}
+              \setlength{\topsep}{2pt}\setlength{\parsep}{0pt}}
+\item\small
+\textsc{Abstract.}\enspace
+Fix $G=\Z\wr\Z$. Every countable unital ring occurs as the full endomorphism
+ring of a cyclic left $\Z G$-module. More generally, for each countable ring $R$
+we give an exact, fully faithful functor from right $R$-modules to left
+$\Z G$-modules that takes every finitely generated module to a cyclic one.
+Two fixed elements of $\Z G$ single out the original data inside the construction.
+\end{list}
+
+\section{How many copies?}
+Can two copies of a cyclic module be isomorphic to five copies, even though
+one copy is not isomorphic to four? Over a single integral group ring we
+will obtain a nonzero cyclic module $M$ for which
+\[
+ M^{\oplus 2}\cong M^{\oplus 5}\cong M^{\oplus 8},\qquad
+ M\not\cong M^{\oplus 4}.
+\]
+Thus a common summand cannot be cancelled. In fact every finite direct sum
+of copies of this $M$ is itself cyclic.
+
+The starting point is P.~M.~Neumann's question in the \emph{Kourovka
+Notebook}~\cite{kn,neu} about a cyclic module isomorphic to its direct square
+over a finitely generated metabelian group. To prescribe precisely which
+sums are isomorphic, we need control over \emph{all} homomorphisms between them.
+
+Throughout, rings are associative with identity, modules are unital, and
+countable includes finite. Write
+\[
+ G=\Z\wr\Z=
+ \left(\bigoplus_{j\in\Z}\langle a_j\rangle\right)\rtimes\langle t\rangle,
+ \qquad ta_jt^{-1}=a_{j+1},
+\]
+with all factors infinite cyclic. The elements $t,a_0$ generate $G$ and its
+derived subgroup lies in the abelian base. We use $\Mod\text{-}R$ for right
+modules and $\Z G\text{-}\Mod$ for left modules.
+
+\begin{theorem}
+For every countable ring $R$ there is an additive, exact, fully faithful functor
+\[
+       F_R\colon \Mod\text{-}R\longrightarrow \Z G\text{-}\Mod
+\]
+such that $F_R(X)$ is cyclic whenever $X$ is finitely generated.
+As an abelian group, $F_R(X)$ is a direct sum of countably infinitely many
+copies of the additive group of $X$.
+\end{theorem}
+
+\begin{corollary}
+A ring is isomorphic to the endomorphism ring of a cyclic left $\Z G$-module
+if and only if it is countable.
+\end{corollary}
+\begin{proof}
+Every cyclic $\Z G$-module is countable, and an endomorphism is determined
+by the image of a generator. Conversely, apply the theorem to the right
+regular module $R_R$. Evaluation at $1$ identifies $\End_R(R_R)$ with $R$,
+since its endomorphisms are left multiplications. Full faithfulness gives
+$\End_{\Z G}(F_R(R_R))\cong R$ with the usual order of composition.
+\end{proof}
+
+\sshead{A limit on cyclicity}
+The finite generation hypothesis cannot simply be dropped. If $R\ne0$,
+the free module $\bigoplus_{n\ge0}R$ has uncountably many endomorphisms,
+since projection onto any subset of its coordinates gives a different one.
+Full faithfulness precludes a cyclic image for this module.
+
+Sections~2 and~3 prove the theorem. Section~4 gives applications.
+Section~5 identifies the results checked in Lean.
+
+\newpage
+\section{Representing three additive operators}
+Let $W$ be an abelian group with arbitrary additive endomorphisms
+$B_1,B_2,B_3$. Put $B_0=B_4=\id_W$. We will construct a $\Z G$-module
+$L(W)$ containing a distinguished copy of $W$. The three operators may fail to commute. To record their order, we associate each one to a site
+in a block of five. The two end sites will allow us to recover $W$.
+
+\sshead{Blocks and reduction}
+For $q\in\Z$ partition all sites to the left of $q$ into blocks
+\[
+ I_h(q)=\{q-5h,\ldots,q-5h+4\},\qquad h=1,2,\ldots .
+\]
+Let $S$ be a finite set of sites below $q$ meeting each block at most once.
+Start with the direct sum of one copy of $W$ for each such pair $(q,S)$.
+Denote the corresponding element by $[q,S,w]$, additive in $w$. Take the
+quotient by the relations
+\begin{equation}\label{eq:reduce}
+ [q,S,w]=[q-5,S\setminus\{s\},B_i w]
+ \quad\text{if }s=q-5+i\in S,\quad 0\le i<5 .
+\end{equation}
+Thus we remove a marked rightmost block and apply its operator. Stop as
+soon as the rightmost block is empty. Call such a pair \emph{reduced}.
+
+\begin{center}
+\begin{tikzpicture}[x=0.855cm,y=1cm,line cap=round,line join=round]
+\foreach \b/\lab in {0/third,1/second,2/first}{
+  \begin{scope}[shift={({5.32*\b},0)}]
+    \draw[line width=0.48pt] (0,0)--(4,0);
+    \draw[line width=0.50pt] (-.30,-.30)--(-.30,-.43)--(4.30,-.43)--(4.30,-.30);
+    \node[font=\small\itshape] at (2,-.80) {\lab};
+    \foreach \i in {0,...,4}{
+      \pgfmathtruncatemacro{\site}{5*\b+\i}
+      \node[font=\small] at (\i,.50) {\site};
+      \draw[fill=white,line width=0.70pt] (\i,0) circle (3.25pt);
+    }
+  \end{scope}
+}
+\foreach \x in {1,7.32,13.64}{
+  \fill (\x,0) circle (3.55pt);
+}
+\draw[line width=0.65pt] (13.64,0) circle (6.0pt);
+\end{tikzpicture}\par
+\begin{minipage}{.91\linewidth}\small
+\textsc{Figure 1.}\enspace
+At $q=15$ the marks at $1,7$ give a reduced pair. Inserting $13$ (circled)
+makes three reductions possible, in order from right to left. The result is
+$[0,\varnothing,B_1B_2B_3w]$.
+\end{minipage}
+\end{center}
+
+Reduction terminates because each step removes one mark, and the next
+step is unique. In particular, the quotient is precisely
+\begin{equation}\label{eq:direct}
+ L(W)=\bigoplus_{(q,S)\ \mathrm{reduced}} W .
+\end{equation}
+Indeed, the map sending each initial summand to its final reduced value
+is additive, respects~\eqref{eq:reduce} and is the identity on reduced
+summands. It is inverse to their inclusion in the quotient.
+
+\sshead{The group action}
+On the original direct sum define $T[q,S,w]=[q+1,S+1,w]$, translating every
+site as well as the endpoint. For $j\in\Z$ define
+\[
+ D_j[q,S,w]=
+ \begin{cases}
+ [q,S\cup\{j\},w],& j<q\text{ and the block containing }j\text{ is empty},\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Translation in either direction respects~\eqref{eq:reduce}. So does insertion.
+If the rightmost block is marked and $j\ge q-5$, insertion gives zero on
+both sides of~\eqref{eq:reduce}. For $j<q-5$, its block is unchanged by
+removing the rightmost block, and the same $B_i$ acts in either order.
+
+Already before reduction, $D_j^2=0$, the $D_j$ commute, and
+$TD_jT^{-1}=D_{j+1}$. In particular, two insertions into one block give
+zero in both orders. On the quotient, $t\mapsto T$ and $a_j\mapsto I+D_j$
+therefore define a group action, with $(I+D_j)^{-1}=I-D_j$.
+
+The insertion order does not affect the result. In Figure~1
+one may insert $13$ first and $1$ last. The rightmost block still acts first,
+so the operator applied to $w$ is again $B_1 B_2 B_3$.
+
+\newpage
+\section{Recovering the original module}
+Write $e(w)=[0,\varnothing,w]$ and $P_i=(a_i-1)t^5=D_iT^5$ for $0\le i<5$.
+Equation~\eqref{eq:reduce} gives
+\begin{equation}\label{eq:anchor}
+                  P_i e(w)=e(B_i w).
+\end{equation}
+The subgroup $e(W)$ generates $L(W)$ as a $\Z G$-module. In fact any reduced
+$[q,S,w]$ equals $(\prod_{j\in S}D_j)T^q e(w)$, since its last block stays empty.
+
+\begin{lem}
+Inside $L(W)$ one has $e(W)=\ker(P_0-I)\cap\ker(P_4-I)$.
+\end{lem}
+\begin{proof}
+Equation~\eqref{eq:anchor} gives one inclusion. For the other, call $q$ the
+level of a reduced pair. Applying $T^5$ makes $[q,q+4]$ the new rightmost
+block. For $q>0$, insertion at $0$ misses this block. Thus $P_0$ sends the
+level $q$ summand to level $q+5$ or to zero. For $q\le0$ it either gives
+zero or consumes at least one block, ending at a level at most $q$.
+If a $P_0$-fixed vector had a least positive level $q$ in its support,
+the term there would have to come from a positive level $q-5$, a contradiction.
+
+Now $P_4$ kills every negative level because $4\ge q+5$ there. At level
+zero it removes the new rightmost block. The remaining marks have all
+moved five sites to the right, and a further reduction may lower the
+level below zero. A term that stays at level zero through $r$ iterations
+has its original marks translated by $5r$. No nonempty finite set of
+negative sites can stay negative under these translations indefinitely.
+Since the sum in~\eqref{eq:direct} has finite support on each vector, a
+sufficiently high power of $P_4$ leaves only terms in $e(W)$. This proves
+the assertion for a vector fixed by both operators.
+\end{proof}
+
+\sshead{Homomorphisms}
+A $\Z G$-linear map $L(W)\to L(W')$ preserves the common fixed subgroup.
+By~\eqref{eq:anchor} its restriction is an additive $h\colon W\to W'$ with
+$hB_i=B'_i h$ for every $i$. The restriction determines the map since
+$e(W)$ generates. Conversely, $[q,S,w]\mapsto[q,S,h(w)]$ is well defined
+by~\eqref{eq:reduce} and commutes with translation and insertion. Thus
+restriction and extension are inverse. In particular,
+\[
+ \Hom_{\Z G}(L(W),L(W'))\cong
+ \{h\in\Hom_{\Z}(W,W') : h B_i = B'_i h\ (i=1,2,3)\}.
+\]
+
+\begin{proof}[Proof of the theorem]
+List $R$ as $r_0,r_1,\ldots$ with repetitions if necessary. For a right
+$R$-module $X$ take $W(X)=\bigoplus_{j\ge0}X$, writing $e_j(x)$ for $x$
+in slot $j$. Put
+\[
+ B_1 e_j(x)=e_{j+1}(x),\quad B_2 e_j(x)=
+ \begin{cases}e_{j-1}(x),&j>0,\\0,&j=0,\end{cases}
+ \quad B_3 e_j(x)=e_j(xr_j).
+\]
+An intertwiner preserves slot zero, the kernel of $B_2$. Commutation with
+$B_1$ forces the same additive map $f\colon X\to Y$ on each slot.
+Commutation with $B_3$ says precisely that $f$ is $R$-linear. Conversely every $R$-linear map applied in all slots intertwines
+the three operators. This proves full faithfulness of $F_R(X)=L(W(X))$,
+with maps applied coordinatewise. The indices in~\eqref{eq:direct} form
+a countably infinite set independent of $X$. Taking direct sums of copies
+of an exact sequence of abelian groups preserves exactness, giving all the
+assertions about the functor except cyclicity.
+
+If $x_0,\ldots,x_{s-1}$ generate $X$, put $w=\sum_{j<s} e_j(x_j)$.
+The operator $(I-B_1B_2)B_2^j$ extracts $e_0(x_j)$.
+On slot zero, $B_2^i B_3 B_1^i$ multiplies by $r_i$ on the right.
+Addition and shifts now give all of $W(X)$. By~\eqref{eq:anchor} the
+single vector $e(w)$ therefore generates $F_R(X)$.
+\end{proof}
+
+\newpage
+\section{Direct sums and their summands}
+The following application uses Leavitt's existence theorem. The Lean proof
+starts the transfer with a countable ring of the prescribed type.
+
+\begin{prop}
+Fix integers $1\le m<n$. There is a nonzero cyclic $\Z G$-module $M$ such
+that for all positive integers $a,b$,
+\begin{equation}\label{eq:types}
+ M^{\oplus a}\cong M^{\oplus b}
+ \quad\Longleftrightarrow\quad
+ a=b\quad\text{or}\quad
+ \bigl(a,b\ge m\ \text{ and }\ a\equiv b\pmod{n-m}\bigr).
+\end{equation}
+Every finite power of $M$ is cyclic. One can take $M$ torsion-free as an
+abelian group with a faithful action of $G$.
+\end{prop}
+
+\begin{proof}
+Leavitt's theorem~\cite{leavitt,abrams} gives a $\Q$-algebra $A$ whose
+free left modules satisfy precisely~\eqref{eq:types}. We can restrict to
+the countable subalgebra generated by the entries of inverse rectangular
+matrices witnessing $A^m\cong A^n$. This retains the generating relation
+and cannot create new ones. Use this algebra as $A$, set $R=A^{\op}$ to
+use right modules, and put $M=F_R(R_R)$. The functor preserves finite direct sums and reflects isomorphisms, since
+an isomorphism and its inverse both lift uniquely. Each power is cyclic,
+with underlying additive group a rational vector space.
+
+Suppose $g=(\prod_j a_j^{c_j})t^k$ acts trivially. Choose $q$ with
+$j<q+k-5$ whenever $c_j\ne0$. Apply $g$ to $[q,\varnothing,w]$, $w\ne0$.
+Expanding $(I+D_j)^{c_j}=I+c_jD_j$ gives only reduced terms at level $q+k$,
+forcing $k=0$. Each singleton $\{j\}$ has coefficient $c_jw$, so $c_j=0$.
+\end{proof}
+
+For $m=2,n=5$, the isomorphism classes of positive powers correspond to
+$\{1\}$, $\{2,5,8,\ldots\}$, $\{3,6,9,\ldots\}$ and $\{4,7,10,\ldots\}$.
+For $m=1,n=2$ we recover the direct square. Taking the Leavitt algebra over
+$\F_2$ instead gives the same rule over $C_2\wr\Z$, since $(I+D_j)^2=I$
+in characteristic two and the action factors through this quotient.
+
+\sshead{A more general realization}
+Write $\add(M)$ for direct summands of finite sums of copies of $M$.
+The monoid of their isomorphism classes under direct sum can be any
+countable conical commutative monoid $C$ with a nonzero order unit $d$,
+with $[M]$ corresponding to $d$. Here $x+y=0$ forces $x=y=0$, and each
+$x$ has $x+y=nd$ for some $y,n$.
+
+By the realization results of Bergman~\cite{bergman} and Bergman--Dicks~\cite{dicks},
+as recalled in~\cite{ara}, $C$ is the monoid of isomorphism classes of
+finitely generated projective right modules over a unital ring $A$. We may take $A$ countable. Start with a countable unital subring
+containing entries of representative idempotent matrices for every class.
+At each stage, for every pair of idempotents over the current subring
+equivalent over $A$, adjoin the entries of rectangular matrices witnessing
+their equivalence ($UV=e$, $VU=f$). The union after countably many stages
+has the same monoid, by surjectivity at the first stage and injectivity
+in the union.
+
+Over this countable ring $R$ take a finitely generated projective $P$
+representing $d$ and put $M=F_R(P)$. Since $d$ is an order unit, every finitely generated projective belongs to
+$\add(P)$. Full faithfulness lifts any idempotent on $M^{\oplus n}$ to
+one on $P^{\oplus n}$. Its image is a finitely generated projective.
+Thus $F_R$ identifies $\add(P)$ with $\add(M)$, and every object of
+$\add(M)$ is cyclic.
+
+\newpage
+\section{Scope of the formal proof}
+
+The file \texttt{CyclicModules.lean} constructs the restricted wreath product
+as a semidirect product. The base consists of finitely supported integer
+functions on $\Z$. Translation by $1$ moves the support one place to the
+right. In particular, the group and its action are explicit.
+
+\sshead{Conventions}
+The code represents a right $R$-module as a left $R^{\op}$-module.
+In the proof of the corollary, left multiplication by $a$ on $R_R$
+corresponds to $a$ itself. Composing left multiplications by $b$ and then
+by $a$ gives left multiplication by $ab$.
+
+A tape stores the marks of Section~2 in order of increasing distance from
+the endpoint. Zero denotes an empty block. A mark of offset $i$ has
+label $5-i$, so labels $5,4,3,2,1$ act respectively by
+$I,B_1,B_2,B_3,I$. The code works directly with the reduced direct sum
+in~\eqref{eq:direct}. The recursive function \texttt{readWord} implements
+the reduction in~\eqref{eq:reduce}.
+
+\medskip
+\noindent\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+\hline
+\multicolumn{1}{@{}l}{\small\itshape Declaration in \texttt{Five}} &
+\multicolumn{1}{l@{}}{\small\itshape Mathematical content}\\[2pt]\hline
+\noalign{\vskip3pt}
+\texttt{two\_generators}, \texttt{metabelian} & Generation and commuting commutators\\
+\texttt{recover} & The common fixed subgroup in Section~3\\
+\texttt{embedding\_theorem} & The full theorem on page~1\\
+\texttt{realization\_iff} & The endomorphism ring characterization\\
+\texttt{power\_iff}, \texttt{power\_cyclic} & Isomorphisms and generators of finite sums\\
+\texttt{transfer\_type} & Formula~\eqref{eq:types} given a ring of the specified type\\
+\noalign{\vskip3pt}\hline
+\end{tabular*}
+
+\sshead{What the check covers}
+The theorem and corollary have no external ring-existence hypotheses.
+The transfer in Section~4 takes a countable ring with the stated module
+type as input. Leavitt's existence theorem, the additional properties of
+the examples, and the argument about projective summands in that section
+are given by references or ordinary proofs. The companion file records
+the axiom dependencies of all eight declarations above.
+
+\sshead{Related work}
+Corner~\cite{corner} realizes countable reduced torsion-free rings as
+endomorphism rings of abelian groups. Here the maps must commute with a
+specified group action, and the resulting module has one generator.
+Jayadevan~\cite{jay} uses a cyclic module isomorphic to its eighth power
+in a construction of group automorphisms. The question here is which
+rings can occur as the entire endomorphism ring over a fixed $\Z G$.
+
+\begingroup\renewcommand{\baselinestretch}{1}\footnotesize
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{kn}
+E.~I. Khukhro and V.~D. Mazurov (eds.),
+\href{https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/21tkt-2.pdf\#page=30}{\emph{The Kourovka Notebook}},
+no.~21, 2026, p.~30, Problem~8.50.
+\bibitem{neu}
+P.~M. Neumann, \href{https://doi.org/10.1007/BFb0086249}{Pathology in the representation theory of infinite soluble groups},
+in \emph{Groups---Korea 1988}, Lecture Notes in Math. \textbf{1398}, Springer, 1989, 124--139.
+\bibitem{corner}
+A.~L.~S. Corner, \href{https://doi.org/10.1112/plms/s3-13.1.687}{Every countable reduced torsion-free ring is an endomorphism ring},
+\emph{Proc.\ London Math.\ Soc.} (3) \textbf{13} (1963), 687--710.
+\bibitem{jay}
+A. Jayadevan, \href{https://zenodo.org/records/22729431}{Faithful actions of countable groups on five-generated soluble groups of derived length at most four},
+preprint, Zenodo, record 22729431.
+\bibitem{leavitt}
+W.~G. Leavitt, \href{https://doi.org/10.1090/S0002-9947-1962-0132764-X}{The module type of a ring},
+\emph{Trans.\ Amer.\ Math.\ Soc.} \textbf{103} (1962), 113--130.
+\bibitem{abrams}
+G. Abrams, \href{https://doi.org/10.1007/s13373-014-0061-7}{Leavitt path algebras: the first decade},
+\emph{Bull.\ Math.\ Sci.} \textbf{5} (2015), 59--120, \S1.1.
+\bibitem{bergman}
+G.~M. Bergman, \href{https://doi.org/10.1090/S0002-9947-1974-0357503-7}{Coproducts and some universal ring constructions},
+\emph{Trans.\ Amer.\ Math.\ Soc.} \textbf{200} (1974), 33--88.
+\bibitem{dicks}
+G.~M. Bergman and W. Dicks, \href{https://doi.org/10.2140/pjm.1978.79.293}{Universal derivations and universal ring constructions},
+\emph{Pacific J. Math.} \textbf{79} (1978), 293--337.
+\bibitem{ara}
+P. Ara, J. Bosa and E. Pardo, \href{https://doi.org/10.1007/s00029-020-00559-5}{The realization problem for finitely generated refinement monoids},
+\emph{Selecta Math.} \textbf{26} (2020), article~33, p.~2.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,27 @@
+Cyclic modules over a fixed metabelian group
+Local verification, 16 December 2026
+
+Lean 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release
+Mathlib v4.19.0
+https://github.com/leanprover-community/mathlib4/tree/v4.19.0
+
+Command run with the matching Mathlib libraries on LEAN_PATH
+lean -t0 -j4 -DwarningAsError=true CyclicModules.lean
+
+Exit code 0
+
+'Five.two_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.metabelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.embedding_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.realization_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.power_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.power_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Five.transfer_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SHA-256 of CyclicModules.lean (UTF-8, LF)
+ce2e0a68e2293f344ee77f9a286216e0329935a9e90505210a80a07ffa2c95ff
+
+The first two main results are Five.embedding_theorem and Five.realization_iff.
+The hypothesis ht of Five.transfer_type is the prescribed module type of the
+input ring. That input is independent of the two main results.
